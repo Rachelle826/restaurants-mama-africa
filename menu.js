@@ -41,11 +41,27 @@ boutonsAjouter.forEach(function (bouton) {
         const prix = Number(carte.dataset.prix);
 
         const ligne = document.createElement("li");
-        ligne.textContent = nom + " - " + prix + " FCFA";
+        ligne.textContent = nom + " - " + prix + " FCFA ";
+
+        const boutonRetirer = document.createElement("button");
+        boutonRetirer.textContent = "Retirer";
+
+        boutonRetirer.addEventListener("click", function () {
+            ligne.remove();
+            total = total - prix;
+            totalAffiche.textContent = total;
+        });
+
+        ligne.appendChild(boutonRetirer);
         listePanier.appendChild(ligne);
 
         total = total + prix;
         totalAffiche.textContent = total;
     });
+
 });
-   
+   document.getElementById("btn-vider").addEventListener("click", function () {
+    listePanier.innerHTML = "";
+    total = 0;
+    totalAffiche.textContent = total;
+});
