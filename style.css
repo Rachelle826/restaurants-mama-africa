@@ -166,6 +166,12 @@ main li {
 .btn-ajouter {
     margin-top: 10px;
 }
+#btn-menu {
+    display: none;
+    background: none;
+    font-size: 1.8rem;
+    padding: 0 10px;
+}
 
 @media (max-width: 600px) {
     nav a {
@@ -181,3 +187,15 @@ main li {
         padding: 10px;
     }
 }
+    #btn-menu {
+        display: block;
+        margin: 0 auto;
+    }
+
+    #liens-nav {
+        display: none;
+    }
+
+    #liens-nav.ouvert {
+        display: block;
+    }
